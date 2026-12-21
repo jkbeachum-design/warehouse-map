@@ -146,7 +146,7 @@
        height="40.316299"
        x="146.84186"
        y="257.68372"
-       inkscape:label="FW-PR02" />
+       inkscape:label="FW-PR01" />
     <rect
        style="fill:#b3b3b3;fill-opacity:1;stroke:#000000;stroke-width:1.5;stroke-dasharray:none;stroke-opacity:1"
        id="LW-R01"
@@ -412,14 +412,7 @@
       <g
          id="g3"
          inkscape:label="LC-01">
-        <rect
-           style="fill:#b3b3b3;stroke:#000000;stroke-width:2"
-           id="LC-01"
-           width="35"
-           height="10.000003"
-           x="220"
-           y="45"
-           inkscape:label="LC-01" />
+        <!-- SG-01 under LC-01 so LC-01 center remains tappable; SG-01 ends stay exposed -->
         <rect
            style="fill:#b3b3b3;stroke:#000000;stroke-width:0.5;stroke-dasharray:none"
            id="SG-01"
@@ -428,6 +421,14 @@
            x="189"
            y="46"
            inkscape:label="SG-01" />
+        <rect
+           style="fill:#b3b3b3;stroke:#000000;stroke-width:2"
+           id="LC-01"
+           width="35"
+           height="10.000003"
+           x="220"
+           y="45"
+           inkscape:label="LC-01" />
       </g>
     </g>
   </g>
