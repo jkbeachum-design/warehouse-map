@@ -1,3 +1,4 @@
+import os
 import requests
 import json
 
@@ -5,19 +6,23 @@ import json
 # 1. Your HomeBox URL
 # Use "localhost" if running this on the server.
 # Use "192.168.X.X" if running this from your Windows PC.
-BASE_URL = "http://localhost:7745" 
+BASE_URL = os.environ.get("HOMEBOX_URL", "http://localhost:7745")
 
-# 2. PASTE YOUR KEY HERE
-API_TOKEN = "http://100.98.96.107:7745?token=TWVUIHHFVBACQQ6OJE33KHEARY"
+# 2. HomeBox API token (required). Set HOMEBOX_API_TOKEN in the environment.
+API_TOKEN = os.environ.get("HOMEBOX_API_TOKEN")
 
 # 3. The Map URL base
 MAP_URL = "https://map.jkbeachum.com/?target="
 
 # 4. SAFETY SWITCH: Set to True to actually save changes.
-ENABLE_WRITES = False 
+ENABLE_WRITES = False
 # ---------------------
 
 def main():
+    if not API_TOKEN:
+        print("Error: HOMEBOX_API_TOKEN environment variable is not set.")
+        return
+
     headers = {
         "Authorization": f"Bearer {API_TOKEN}",
         "Content-Type": "application/json"
@@ -66,7 +71,7 @@ def main():
         print(f"\n--- DRY RUN COMPLETE: {updates_count} items needs update ---")
         print("Change ENABLE_WRITES = True to save.")
     else:
-        print(f"\nDone! Updated {updates_count} items.")
+        print(f"Done! Updated {updates_count} items.")
 
 if __name__ == "__main__":
     main()
